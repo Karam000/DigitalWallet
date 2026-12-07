@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37614.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DigitalWallet.API", "DigitalWallet.API\DigitalWallet.API.csproj", "{23806E3E-71AD-49E7-8555-16490E391D48}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{23806E3E-71AD-49E7-8555-16490E391D48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{23806E3E-71AD-49E7-8555-16490E391D48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{23806E3E-71AD-49E7-8555-16490E391D48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{23806E3E-71AD-49E7-8555-16490E391D48}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E071711B-ABAA-4B92-825C-BDD2C6D4816E}
+	EndGlobalSection
+EndGlobal
