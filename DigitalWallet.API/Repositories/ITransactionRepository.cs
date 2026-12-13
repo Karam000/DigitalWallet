@@ -1,7 +1,10 @@
-﻿namespace DigitalWallet.API.Repositories
+﻿using DigitalWallet.API.Models.Domain;
+using System.Text.Json;
+
+namespace DigitalWallet.API.Repositories
 {
     public interface ITransactionRepository
     {
-        string? ProcessIncomingTransaction(string bankName);
+        TransactionFormatParent? ProcessIncomingTransaction(string jsonElement, string bankName);
     }
 }

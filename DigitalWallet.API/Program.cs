@@ -1,3 +1,7 @@
+using DigitalWallet.API.Helpers.Parsers.RegexParsers;
+using DigitalWallet.API.Mapping;
+using DigitalWallet.API.Repositories;
+using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +19,12 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddOpenApiDocument();
+
+builder.Services.AddScoped<ITransactionRepository, SQLTransactionRepository>();
+builder.Services.AddKeyedScoped<IRegexParser, PaytechPayloadRegexParser>("Paytech");
+builder.Services.AddKeyedScoped<IRegexParser, AcmePayloadRegexParser>("Acme");
+
+builder.Services.AddAutoMapper(cfg => { }, typeof(AutoMapperProfiles).Assembly);
 
 var app = builder.Build();
 
