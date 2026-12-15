@@ -12,13 +12,13 @@ namespace DigitalWallet.API.Repositories
             #region horrible code but it's just a start
             string lowerCaseBankName = bankName.ToLower();
 
-            if (bankName.Equals(lowerCaseBankName, StringComparison.CurrentCultureIgnoreCase))
+            if (lowerCaseBankName.Equals("Paytech", StringComparison.CurrentCultureIgnoreCase))
             {
                 return ProcessPaytechBank(payload);
             }
-            else if (bankName.Equals(lowerCaseBankName, StringComparison.CurrentCultureIgnoreCase))
+            else if (lowerCaseBankName.Equals("Acme", StringComparison.CurrentCultureIgnoreCase))
             {
-                return ProcessAcmeBank();
+                return ProcessAcmeBank(payload);
             }
             #endregion
 
@@ -58,9 +58,13 @@ namespace DigitalWallet.API.Repositories
             return match as PaytechTransactionDTO;
         }
 
-        private TransactionFormatParent? ProcessAcmeBank()
+        private TransactionFormatParent? ProcessAcmeBank(string payLoad)
         {
-            return null;
+            var AcmeParser = serviceProvider.GetRequiredKeyedService<IRegexParser>("Acme");
+
+            var match = AcmeParser.Parse(payLoad);
+
+            return match as AcmeTransactionDTO;
         }
 
         
