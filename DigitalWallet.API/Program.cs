@@ -1,7 +1,8 @@
+using DigitalWallet.API.Formatters;
 using DigitalWallet.API.Helpers.Parsers.RegexParsers;
 using DigitalWallet.API.Mapping;
+using DigitalWallet.API.OpenApi;
 using DigitalWallet.API.Repositories;
-using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,11 +15,15 @@ var logger = new LoggerConfiguration()
 builder.Logging.ClearProviders();
 builder.Logging.AddSerilog(logger);
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddControllers(options =>
+{
+    options.InputFormatters.Insert(0, new TextPlainInputFormatter());
+});
 
-builder.Services.AddOpenApiDocument();
+builder.Services.AddOpenApiDocument(config =>
+{
+    config.OperationProcessors.Add(new TextPlainRequestBodyProcessor());
+});
 
 builder.Services.AddScoped<ITransactionRepository, SQLTransactionRepository>();
 builder.Services.AddKeyedScoped<IRegexParser, PaytechPayloadRegexParser>("Paytech");
@@ -31,7 +36,6 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
     app.UseOpenApi();
     app.UseSwaggerUi();
 }

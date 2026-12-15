@@ -1,12 +1,6 @@
-﻿using DigitalWallet.API.Controllers;
-using DigitalWallet.API.Helpers.Parsers.RegexParsers;
+﻿using DigitalWallet.API.Helpers.Parsers.RegexParsers;
 using DigitalWallet.API.Models.Domain;
 using DigitalWallet.API.Models.DTO;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.DependencyInjection;
-using System.Globalization;
-using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace DigitalWallet.API.Repositories
 {

@@ -9,7 +9,7 @@ Sample Webhook From PayTech Bank
 
 Each line is a transaction. The format is: Date, Amount (two decimals), "#", Reference, "#", Key-value pairs where the Key is before the / and the value is after it.
 
-20250615,156,50#202506159000001#note/debt payment march/internal_reference/A462JE81
+20250615156,50#202506159000001#note/debt payment march/internal_reference/A462JE81
 
 Sample Webhook From Acme Bank
 

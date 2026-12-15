@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using DigitalWallet.API.Models.DTO;
 using DigitalWallet.API.Repositories;
 using Microsoft.AspNetCore.Mvc;
+using NSwag.Annotations;
 using System.Text.Json;
 
 namespace DigitalWallet.API.Controllers
@@ -17,6 +19,9 @@ namespace DigitalWallet.API.Controllers
 
 
         [HttpPost]
+        [Consumes("text/plain")]
+        [ProducesResponseType(typeof(PaytechTransactionDTO), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult OnWebhookReceived([FromBody] string payload, string bankName)
         {
             #region will need to work better on exception handling, this is just a start
@@ -28,8 +33,6 @@ namespace DigitalWallet.API.Controllers
             #endregion
 
             var bankResult = transactionRepository.ProcessIncomingTransaction(payload,bankName);
-
-            logger.LogInformation(bankResult);
 
             return Ok(bankResult);
         }
